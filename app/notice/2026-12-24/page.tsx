@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalDocument";
-import { LEGAL_REVISION, OG_COMMON, SITE } from "@/lib/site";
+import {
+  LEGAL_REVISION,
+  OG_COMMON,
+  PRIVACY_REVISION_20261218,
+  SITE,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "이용약관과 개인정보처리방침 개정 안내",
@@ -79,8 +84,8 @@ const PRIVACY_CHANGES: Change[] = [
   },
   {
     clause: "15. 방침의 변경",
-    before: "이전 방침 페이지로 2026년 11월 14일 판을 안내",
-    after: "이전 방침 페이지로 2026년 11월 23일 판을 안내",
+    before: "이전 방침 페이지로 2026년 11월 23일 판을 안내",
+    after: "이전 방침 페이지로 2026년 12월 18일 판을 안내",
   },
 ];
 
@@ -165,8 +170,10 @@ export default function LegalRevisionNoticePage() {
         </p>
         <p>
           바뀐 약관과 방침은 {LEGAL_REVISION.effectiveDate}부터 적용되며, 그
-          전까지는 {LEGAL_REVISION.previousEffectiveDate}에 시행한 약관과 방침이
-          적용됩니다.
+          전까지는 {LEGAL_REVISION.previousEffectiveDate}에 시행한 약관과{" "}
+          {PRIVACY_REVISION_20261218.effectiveDate}에 시행하는 방침이
+          적용됩니다. {PRIVACY_REVISION_20261218.effectiveDate} 방침에 더한 웹
+          브라우저 쿠키 내용은 바뀐 방침에도 그대로 들어갑니다.
         </p>
       </Section>
 
@@ -219,11 +226,11 @@ export default function LegalRevisionNoticePage() {
           </li>
           <li>
             <Link
-              href={LEGAL_REVISION.previousPrivacyPath}
+              href={PRIVACY_REVISION_20261218.privacyPath}
               className="underline underline-offset-4"
             >
-              바뀌기 전 개인정보처리방침 ({LEGAL_REVISION.previousEffectiveDate}{" "}
-              시행)
+              바뀌기 전 개인정보처리방침 (
+              {PRIVACY_REVISION_20261218.effectiveDate} 시행)
             </Link>
           </li>
         </ul>

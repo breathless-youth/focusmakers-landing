@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPage, NoticeLink } from "@/components/legal/LegalDocument";
-import { LEGAL_REVISION, OG_COMMON, SITE } from "@/lib/site";
+import {
+  LEGAL_REVISION,
+  OG_COMMON,
+  PRIVACY_REVISION_20261218,
+  SITE,
+} from "@/lib/site";
 import { Privacy20261224 } from "../_versions/2026-12-24";
 
 export const metadata: Metadata = {
@@ -20,7 +25,7 @@ export default function NextPrivacyPage() {
           이 판은 {LEGAL_REVISION.effectiveDate}부터 적용됩니다.{" "}
           <NoticeLink href={LEGAL_REVISION.noticePath}>개정 공지 보기</NoticeLink>
           {" · "}
-          <NoticeLink href={LEGAL_REVISION.previousPrivacyPath}>
+          <NoticeLink href={PRIVACY_REVISION_20261218.privacyPath}>
             이전 판 보기
           </NoticeLink>
         </>
