@@ -52,6 +52,26 @@ export const LEGAL_REVISION_20261123 = {
 } as const;
 
 /**
+ * 2026년 12월 18일 시행 개인정보처리방침 개정의 날짜와 주소
+ *
+ * 웹 브라우저 쿠키를 알리는 방침만의 개정이라 이용약관에는 이 판이 없다.
+ * 12월 24일 개정보다 먼저 시행되어 방침은 11월 23일판, 12월 18일판, 12월 24일판 순서로 바뀐다.
+ * 방침 쪽에서는 이 판이 12월 24일판의 이전 판이고, 약관 쪽 이전 판은 그대로 11월 23일판이다.
+ */
+export const PRIVACY_REVISION_20261218 = {
+  noticeDate: "2026년 12월 11일",
+  effectiveDate: "2026년 12월 18일",
+  // 판을 고르는 기준 시각이다. 시간대(+09:00)를 빼면 서버가 UTC로 읽어 9시간 늦게 바뀐다
+  effectiveAt: "2026-12-18T00:00:00+09:00",
+  lastDate: "2026년 12월 23일",
+  previousEffectiveDate: "2026년 11월 23일",
+  previousLastDate: "2026년 12월 17일",
+  noticePath: "/notice/2026-12-18",
+  privacyPath: "/privacy/2026-12-18",
+  previousPrivacyPath: "/privacy/2026-11-23",
+} as const;
+
+/**
  * 2026년 12월 24일 시행 약관·방침 개정의 날짜와 주소
  *
  * 새 판은 시행일 주소에 따로 두고, `/terms`·`/privacy`는 effectiveAt 전까지 지금 판을, 그 뒤에는 새 판을 보여 준다.

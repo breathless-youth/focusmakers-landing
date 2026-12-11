@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { LegalPage, NoticeLink } from "@/components/legal/LegalDocument";
 import { isRevisionInEffect } from "@/lib/legal-revision";
-import { LEGAL_REVISION, OG_COMMON, SITE } from "@/lib/site";
+import {
+  LEGAL_REVISION,
+  OG_COMMON,
+  PRIVACY_REVISION_20261218,
+  SITE,
+} from "@/lib/site";
 import { Privacy20261123 } from "./_versions/2026-11-23";
+import { Privacy20261218 } from "./_versions/2026-12-18";
 import { Privacy20261224 } from "./_versions/2026-12-24";
 
 export const metadata: Metadata = {
@@ -18,7 +24,9 @@ export const revalidate = 300;
 const FOOTER_LINKS = [{ href: "/", label: `${SITE.appName} 홈으로` }];
 
 export default function PrivacyPage() {
-  if (isRevisionInEffect(new Date(), LEGAL_REVISION.effectiveAt)) {
+  const now = new Date();
+
+  if (isRevisionInEffect(now, LEGAL_REVISION.effectiveAt)) {
     return (
       <LegalPage
         title="개인정보처리방침"
@@ -30,14 +38,34 @@ export default function PrivacyPage() {
     );
   }
 
+  if (isRevisionInEffect(now, PRIVACY_REVISION_20261218.effectiveAt)) {
+    return (
+      <LegalPage
+        title="개인정보처리방침"
+        dateLine={`시행일: ${PRIVACY_REVISION_20261218.effectiveDate}`}
+        notice={
+          <>
+            {LEGAL_REVISION.effectiveDate}부터 바뀌어요.{" "}
+            <NoticeLink href={LEGAL_REVISION.noticePath}>공지 보기</NoticeLink>
+          </>
+        }
+        footerLinks={FOOTER_LINKS}
+      >
+        <Privacy20261218 />
+      </LegalPage>
+    );
+  }
+
   return (
     <LegalPage
       title="개인정보처리방침"
-      dateLine={`시행일: ${LEGAL_REVISION.previousEffectiveDate}`}
+      dateLine={`시행일: ${PRIVACY_REVISION_20261218.previousEffectiveDate}`}
       notice={
         <>
-          {LEGAL_REVISION.effectiveDate}부터 바뀌어요.{" "}
-          <NoticeLink href={LEGAL_REVISION.noticePath}>공지 보기</NoticeLink>
+          {PRIVACY_REVISION_20261218.effectiveDate}부터 바뀌어요.{" "}
+          <NoticeLink href={PRIVACY_REVISION_20261218.noticePath}>
+            공지 보기
+          </NoticeLink>
         </>
       }
       footerLinks={FOOTER_LINKS}
